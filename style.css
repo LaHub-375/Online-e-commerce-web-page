@@ -201,3 +201,19 @@ footer a { color: #555555; font-size: 13px; }
     text-align: center;
 }
 .summary .button-link { display: block; }
+
+/* ---------- Checkout page ---------- */
+.checkout-layout { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+.checkout-form {
+    flex: 1;
+    min-width: 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    background: #ffffff;
+    border-radius: 12px;
+}
+.checkout-form input { padding: 10px; border: 1px solid #bbbbbb; border-radius: 8px; font-size: 15px; margin-bottom: 10px; }
+.checkout-form button { border: none; cursor: pointer; font-size: 15px; }
+.checkout-layout .summary { margin: 0; }
