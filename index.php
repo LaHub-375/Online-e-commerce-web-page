@@ -1,10 +1,7 @@
 <?php
 session_start();
 require 'db.php';
-
-function e($s) {
-    return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
-}
+require 'helpers.php';
 
 // One query: every active product with its category name, grouped by category
 $sql = "SELECT p.id, p.name, p.description, p.price, p.stock, p.image_url,
@@ -54,7 +51,7 @@ $cartCount = array_sum($_SESSION['cart'] ?? []);
                 <div class="card-body">
                     <h3><?= e($p['name']) ?></h3>
                     <p class="desc"><?= e($p['description']) ?></p>
-                    <p class="price">$<?= number_format((float)$p['price'], 2) ?></p>
+                    <p class="price"><?= money(to_cents($p['price'])) ?></p>
                     <p class="stock"><?= $out ? 'Out of stock' : 'Stock: ' . (int)$p['stock'] ?></p>
                     <form method="post" action="cart.php">
                         <input type="hidden" name="action" value="add">
@@ -76,3 +73,4 @@ $cartCount = array_sum($_SESSION['cart'] ?? []);
 
 </body>
 </html>
+
