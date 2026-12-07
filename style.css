@@ -172,7 +172,7 @@ footer a { color: #555555; font-size: 13px; }
 .product-cell img { width: 60px; height: 45px; object-fit: cover; border-radius: 6px; }
 .qty-form { display: flex; gap: 6px; }
 .qty-form input { width: 60px; padding: 4px; }
-.qty-form button, .remove-btn {
+.qty-form button, .remove-btn, .restore-btn {
     padding: 4px 10px;
     border: 1px solid #0a2f47;
     border-radius: 6px;
@@ -217,3 +217,72 @@ footer a { color: #555555; font-size: 13px; }
 .checkout-form input { padding: 10px; border: 1px solid #bbbbbb; border-radius: 8px; font-size: 15px; margin-bottom: 10px; }
 .checkout-form button { border: none; cursor: pointer; font-size: 15px; }
 .checkout-layout .summary { margin: 0; }
+
+/* ---------- Admin page ---------- */
+.admin-login { max-width: 360px; }
+.notice.success { background: #e8f6ee; color: #1e6b41; }
+.inactive-row td { color: #999999; }
+.checkout-form select,
+.checkout-form textarea {
+    padding: 10px;
+    border: 1px solid #bbbbbb;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    margin-bottom: 10px;
+}
+.admin-inline { flex-direction: row; align-items: flex-start; }
+.admin-inline input { flex: 1; margin-bottom: 0; }
+.admin-inline .button-link { margin-top: 0; }
+.cart-page h2 { color: #0a2f47; margin-top: 32px; }
+
+/* ---------- Filter, sort and search ---------- */
+.search-form {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.filter-wrap { position: relative; }
+.filter-panel {
+    display: none;
+    position: absolute;
+    top: 44px;
+    left: 0;
+    z-index: 10;
+    width: 210px;
+    padding: 12px;
+    background: #ffffff;
+    border: 1px solid #cccccc;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+.filter-panel.open { display: block; }
+.filter-panel label { display: block; font-size: 13px; color: #555555; margin-bottom: 4px; }
+.filter-panel select { width: 100%; padding: 6px; margin-bottom: 12px; border-radius: 6px; }
+
+.results-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+}
+.chip {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #cccccc;
+    font-size: 13px;
+}
+.result-count { color: #555555; font-size: 13px; }
+.clear-btn {
+    margin-left: auto;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 1px solid #0a2f47;
+    color: #0a2f47;
+    text-decoration: none;
+    font-size: 13px;
+}
+.empty { padding: 40px; text-align: center; color: #555555; }
