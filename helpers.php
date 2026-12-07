@@ -71,3 +71,66 @@ function cart_totals($lines) {
         'total'    => $subtotal + $tax,
     ];
 }
+
+// Sends the order notification to the site owner through SendGrid's API.
+// Returns true on success. A failed email does NOT undo the order.
+function send_order_email($orderId, $name, $email, $lines, $totals) {
+    $apiKey = getenv('SENDGRID_API_KEY');
+    $from   = getenv('FROM_EMAIL');
+    $admin  = getenv('ADMIN_EMAIL');
+    if (!$apiKey || !$from || !$admin) {
+        error_log('Order email skipped: SendGrid environment variables are missing');
+        return false;
+    }
+
+    // Plain-text body
+    $body  = "New order #$orderId\n\n";
+    $body .= "Customer: $name <$email>\n";
+    $body .= 'Placed: ' . date('M j, Y g:i A T') . "\n\n";
+    foreach ($lines as $l) {
+        $body .= sprintf("%d x %s @ %s = %s\n",
+            $l['qty'], $l['name'], money($l['unit_cents']), money($l['line_cents']));
+    }
+    $body .= "\nSubtotal: " . money($totals['subtotal']);
+    $body .= "\nTax:      " . money($totals['tax']);
+    $body .= "\nTotal:    " . money($totals['total']) . "\n";
+
+    $payload = [
+        'personalizations' => [['to' => [['email' => $admin]]]],
+        'from'             => ['email' => $from],
+        'reply_to'         => ['email' => $email, 'name' => $name],
+        'subject'          => "New order #$orderId",
+        'content'          => [['type' => 'text/plain', 'value' => $body]],
+    ];
+
+    $ch = curl_init('https://api.sendgrid.com/v3/mail/send');
+    curl_setopt_array($ch, [
+        CURLOPT_POST           => true,
+        CURLOPT_HTTPHEADER     => [
+            'Authorization: Bearer ' . $apiKey,
+            'Content-Type: application/json',
+        ],
+        CURLOPT_POSTFIELDS     => json_encode($payload),
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT        => 10,
+    ]);
+    $response = curl_exec($ch);
+    $status   = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+
+    if ($status !== 202) {   // SendGrid answers 202 Accepted on success
+        error_log("SendGrid error ($status): $response");
+        return false;
+    }
+    return true;
+}
+
+// Runs a query and throws if it fails, so a failed INSERT inside a
+// transaction jumps to the ROLLBACK instead of being silently ignored
+function db_query($conn, $sql, $params = []) {
+    $result = @pg_query_params($conn, $sql, $params);
+    if ($result === false) {
+        throw new Exception(pg_last_error($conn));
+    }
+    return $result;
+}
