@@ -37,15 +37,15 @@ UNIQUE (order_id, product_id)
 INSERT INTO categories (name) VALUES ('Sports'), ('Cooking'), ('Gaming');
 
 INSERT INTO products (category_id, name, description, price, stock, image_url) VALUES
-(1, 'Soccer ball',   'Size 5 match ball with machine-stitched panels.', 24.99, 8,  'https://placehold.co/400x300?text=Soccer+ball'),
-(1, 'Basketball',    'Indoor/outdoor composite leather basketball.', 29.99, 0,  'https://placehold.co/400x300?text=Basketball'),
-(1, 'Tennis racket', 'Lightweight graphite racket with a large sweet spot, pre-strung at mid tension, and a cushioned grip for comfort during long matches. Comes with a protective cover.', 59.99, 4, 'https://placehold.co/400x300?text=Tennis+racket'),
-(2, 'Chef knife',    '8-inch stainless steel chef knife.', 44.99, 6, 'https://placehold.co/400x300?text=Chef+knife'),
-(2, 'Cast iron pan', 'Pre-seasoned 12-inch cast iron skillet.', 37.50, 2, 'https://placehold.co/400x300?text=Cast+iron+pan'),
-(2, 'Whisk',         'Stainless steel balloon whisk.', 8.99, 30, 'https://placehold.co/400x300?text=Whisk'),
-(3, 'Gaming PC',          'Prebuilt desktop with a mid-range graphics card, 16 GB RAM and a 1 TB SSD.', 1249.99, 3, 'https://placehold.co/400x300?text=Gaming+PC'),
-(3, 'Controller grips',   'Silicone thumb grips for console controllers, 8-pack.', 14.99, 40, 'https://placehold.co/400x300?text=Controller+grips'),
-(3, 'Gaming mouse',       'Wired RGB mouse with adjustable DPI.', 19.99, 1, 'https://placehold.co/400x300?text=Gaming+mouse');
+(1, 'Soccer ball',      'Size 5 match ball with machine-stitched panels.', 24.99, 8, '/images/soccer-ball.jpg'),
+(1, 'Basketball',       'Indoor/outdoor composite leather basketball.', 29.99, 0, '/images/basketball.jpg'),
+(1, 'Tennis racket',    'Lightweight graphite racket with a large sweet spot, pre-strung at mid tension, and a cushioned grip for comfort during long matches. Comes with a protective cover.', 59.99, 4, '/images/tennis-racket.jpg'),
+(2, 'Chef knife',       '8-inch stainless steel chef knife.', 44.99, 6, '/images/chef-knife.jpg'),
+(2, 'Cast iron pan',    'Pre-seasoned 12-inch cast iron skillet.', 37.50, 2, '/images/cast-iron-pan.jpg'),
+(2, 'Whisk',            'Stainless steel balloon whisk.', 8.99, 30, '/images/whisk.jpg'),
+(3, 'Gaming PC',        'Prebuilt desktop with a mid-range graphics card, 16 GB RAM and a 1 TB SSD.', 1249.99, 3, '/images/gaming-pc.jpg'),
+(3, 'Controller grips', 'Silicone thumb grips for console controllers, 8-pack.', 14.99, 40, '/images/controller-grips.jpg'),
+(3, 'Gaming mouse',     'Wired RGB mouse with adjustable DPI.', 19.99, 1, '/images/gaming-mouse.jpg');
 
 INSERT INTO orders (customer_name, customer_email, subtotal, tax, total) VALUES
 ('Test Customer', 'test1@example.com', 79.96, 5.30, 85.26),
