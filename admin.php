@@ -58,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!is_numeric($price) || $price <= 0)          $errors[] = 'Price must be a number above 0.';
             if (filter_var($stock, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0]]) === false)
                                                              $errors[] = 'Stock must be a whole number, 0 or more.';
-            if ($image !== '' && !preg_match('#^https?://#i', $image))
+            if ($image !== '' && !preg_match('#^(https?://|/images/)#i', $image))
                                                              $errors[] = 'Image URL must start with http:// or https://';
 
             if (!$errors) {
